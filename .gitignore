@@ -50,5 +50,7 @@ Thumbs.db
 # Project specific
 recordings/
 temp/
+token.json
+credentials.json
 *.wav
 *.mp3

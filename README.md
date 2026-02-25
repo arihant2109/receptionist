@@ -27,9 +27,8 @@ The system consists of four tightly integrated layers:
 - **STT**: Groq (default, Whisper models via API), Deepgram Nova-2
 - **TTS**: ElevenLabs, Azure Neural TTS, or Cartesia
 - **LLM**: Groq (default, e.g. Llama 3.3 70B), Claude 3.5 Sonnet, or OpenAI GPT-4o
-- **Integrations**: HubSpot/Salesforce, Google Calendar/Calendly, Zendesk/Freshdesk
+- **Integrations**: Gmail (CRM + ticketing), Google Calendar (appointments) - runs locally, no AWS/Zendesk/Salesforce/HubSpot
 - **Monitoring**: Grafana or Datadog
-- **Infrastructure**: AWS/GCP/Azure (optional, for recordings)
 
 ## Project Structure
 
@@ -59,6 +58,7 @@ The system consists of four tightly integrated layers:
 2. Configure environment variables (see `.env.example`):
    - Set `GROQ_API_KEY` for STT and LLM
    - Set `ELEVENLABS_API_KEY` for TTS (or use another TTS provider)
+   - For Gmail/Calendar: Run `python scripts/generate_google_token.py` once (requires `credentials.json` from Google Cloud Console), then set `GOOGLE_CREDENTIALS_PATH=token.json`
 
 3. Run local conversation:
    ```bash

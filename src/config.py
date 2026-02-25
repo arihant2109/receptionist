@@ -57,27 +57,26 @@ class Settings(BaseSettings):
     openai_api_key: Optional[str] = Field(default=None, alias="OPENAI_API_KEY")
     llm_model: str = Field(default="llama-3.3-70b-versatile", alias="LLM_MODEL")
     
-    # CRM
-    crm_provider: str = Field(default="hubspot", alias="CRM_PROVIDER")
-    hubspot_api_key: Optional[str] = Field(default=None, alias="HUBSPOT_API_KEY")
+    # CRM (gmail = local, uses Gmail for contacts/activity)
+    crm_provider: str = Field(default="gmail", alias="CRM_PROVIDER")
     
-    # Calendar
+    # Calendar (google = local, uses Google Calendar for appointments)
     calendar_provider: str = Field(default="google", alias="CALENDAR_PROVIDER")
+    google_credentials_path: Optional[str] = Field(
+        default=None, alias="GOOGLE_CREDENTIALS_PATH"
+    )
     google_calendar_credentials_path: Optional[str] = Field(
         default=None, alias="GOOGLE_CALENDAR_CREDENTIALS_PATH"
     )
     
-    # Ticketing
-    ticketing_provider: str = Field(default="zendesk", alias="TICKETING_PROVIDER")
-    zendesk_subdomain: Optional[str] = Field(default=None, alias="ZENDESK_SUBDOMAIN")
-    zendesk_email: Optional[str] = Field(default=None, alias="ZENDESK_EMAIL")
-    zendesk_api_token: Optional[str] = Field(default=None, alias="ZENDESK_API_TOKEN")
+    # Ticketing (gmail = local, tickets as emails)
+    ticketing_provider: str = Field(default="gmail", alias="TICKETING_PROVIDER")
+    gmail_support_email: Optional[str] = Field(
+        default=None, alias="GMAIL_SUPPORT_EMAIL"
+    )
     
-    # Storage
-    aws_access_key_id: Optional[str] = Field(default=None, alias="AWS_ACCESS_KEY_ID")
-    aws_secret_access_key: Optional[str] = Field(default=None, alias="AWS_SECRET_ACCESS_KEY")
-    aws_s3_bucket: Optional[str] = Field(default=None, alias="AWS_S3_BUCKET")
-    aws_region: str = Field(default="us-east-1", alias="AWS_REGION")
+    # Local storage (no AWS - logs saved to local directory)
+    local_logs_dir: str = Field(default="logs", alias="LOCAL_LOGS_DIR")
     
     # Redis
     redis_host: str = Field(default="localhost", alias="REDIS_HOST")

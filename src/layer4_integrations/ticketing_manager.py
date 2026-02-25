@@ -1,31 +1,31 @@
 """
-Ticketing Manager - Handles ticketing system integrations
+Ticketing Manager - Handles ticketing (Gmail for local use)
 """
 import logging
 from typing import Dict, Any, Optional
 
 from src.config import settings
-from src.layer4_integrations.providers.zendesk_ticketing import ZendeskTicketing
-from src.layer4_integrations.providers.freshdesk_ticketing import FreshdeskTicketing
+from src.layer4_integrations.providers.gmail_ticketing import GmailTicketing
 
 logger = logging.getLogger(__name__)
 
 
 class TicketingManager:
-    """Manages ticketing operations"""
+    """Manages ticketing - uses Gmail (tickets as emails) for local deployment"""
     
     def __init__(self):
         self.provider_name = settings.ticketing_provider.lower()
         self.provider = self._initialize_provider()
     
     def _initialize_provider(self):
-        """Initialize ticketing provider"""
-        if self.provider_name == "zendesk":
-            return ZendeskTicketing()
-        elif self.provider_name == "freshdesk":
-            return FreshdeskTicketing()
+        """Initialize ticketing provider - Gmail only for local use"""
+        if self.provider_name == "gmail":
+            return GmailTicketing()
         else:
-            raise ValueError(f"Unsupported ticketing provider: {self.provider_name}")
+            raise ValueError(
+                f"Unsupported ticketing provider: {self.provider_name}. "
+                "Use gmail for local deployment (Zendesk/Freshdesk disabled)."
+            )
     
     async def create_ticket(
         self,

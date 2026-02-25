@@ -16,14 +16,22 @@ class GoogleCalendar:
     """Google Calendar integration"""
     
     def __init__(self):
-        self.credentials_path = settings.google_calendar_credentials_path
+        self.credentials_path = (
+            settings.google_credentials_path or
+            settings.google_calendar_credentials_path
+        )
         self.service = None
         self._initialize_service()
     
     def _initialize_service(self):
         """Initialize Google Calendar service"""
-        if self.credentials_path:
-            creds = Credentials.from_authorized_user_file(self.credentials_path)
+        creds_path = (
+            settings.google_credentials_path or
+            settings.google_calendar_credentials_path or
+            self.credentials_path
+        )
+        if creds_path:
+            creds = Credentials.from_authorized_user_file(creds_path)
             self.service = build('calendar', 'v3', credentials=creds)
     
     async def check_availability(self, start_time: datetime, end_time: datetime) -> bool:

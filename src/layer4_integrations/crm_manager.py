@@ -1,32 +1,31 @@
 """
-CRM Manager - Handles CRM integrations
+CRM Manager - Handles CRM integrations (Gmail for local use)
 """
 import logging
 from typing import Dict, Any, Optional
-import httpx
 
 from src.config import settings
-from src.layer4_integrations.providers.hubspot_crm import HubSpotCRM
-from src.layer4_integrations.providers.salesforce_crm import SalesforceCRM
+from src.layer4_integrations.providers.gmail_crm import GmailCRM
 
 logger = logging.getLogger(__name__)
 
 
 class CRMManager:
-    """Manages CRM operations"""
+    """Manages CRM operations - uses Gmail for local deployment"""
     
     def __init__(self):
         self.provider_name = settings.crm_provider.lower()
         self.provider = self._initialize_provider()
     
     def _initialize_provider(self):
-        """Initialize CRM provider"""
-        if self.provider_name == "hubspot":
-            return HubSpotCRM()
-        elif self.provider_name == "salesforce":
-            return SalesforceCRM()
+        """Initialize CRM provider - Gmail only for local use"""
+        if self.provider_name == "gmail":
+            return GmailCRM()
         else:
-            raise ValueError(f"Unsupported CRM provider: {self.provider_name}")
+            raise ValueError(
+                f"Unsupported CRM provider: {self.provider_name}. "
+                "Use gmail for local deployment (HubSpot/Salesforce disabled)."
+            )
     
     async def lookup_contact(self, phone: str, email: Optional[str] = None) -> Optional[Dict[str, Any]]:
         """Lookup contact in CRM"""
