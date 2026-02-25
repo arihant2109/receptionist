@@ -89,6 +89,10 @@ class Settings(BaseSettings):
         alias="DATABASE_URL"
     )
     
+    # Monitoring
+    prometheus_port: int = Field(default=9090, alias="PROMETHEUS_PORT")
+    grafana_url: Optional[str] = Field(default=None, alias="GRAFANA_URL")
+    
     # Call Recording
     call_recording_enabled: bool = Field(default=True, alias="CALL_RECORDING_ENABLED")
     call_recording_retention_days: int = Field(default=90, alias="CALL_RECORDING_RETENTION_DAYS")
