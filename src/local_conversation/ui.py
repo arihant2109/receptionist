@@ -80,7 +80,7 @@ class LocalConversationUI:
                 # Show error in UI thread
                 self.root.after(
                     0,
-                    lambda: messagebox.showerror(
+                    lambda exc=exc: messagebox.showerror(
                         "Error",
                         f"Conversation ended with error:\n{exc}",
                     ),

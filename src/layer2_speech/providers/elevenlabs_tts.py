@@ -59,7 +59,7 @@ class ElevenLabsTTS:
                 audio_generator = self.client.text_to_speech.convert_stream(
                     text=text,
                     voice_id=voice,
-                    model_id="eleven_monolingual_v1",
+                    model_id="eleven_multilingual_v1",
                     output_format="mp3_44100_128"
                 )
                 

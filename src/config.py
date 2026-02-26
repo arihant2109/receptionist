@@ -44,10 +44,15 @@ class Settings(BaseSettings):
     twilio_auth_token: Optional[str] = Field(default=None, alias="TWILIO_AUTH_TOKEN")
     twilio_phone_number: Optional[str] = Field(default=None, alias="TWILIO_PHONE_NUMBER")
     
-    # Speech Processing
-    stt_provider: str = Field(default="groq", alias="STT_PROVIDER")
+    # Speech Processing (faster_whisper + coqui = offline, no API keys)
+    stt_provider: str = Field(default="faster_whisper", alias="STT_PROVIDER")
+    stt_model: str = Field(default="base", alias="STT_MODEL")  # base, small, medium, large-v3
     deepgram_api_key: Optional[str] = Field(default=None, alias="DEEPGRAM_API_KEY")
-    tts_provider: str = Field(default="elevenlabs", alias="TTS_PROVIDER")
+    tts_provider: str = Field(default="coqui", alias="TTS_PROVIDER")
+    tts_model: str = Field(
+        default="tts_models/en/ljspeech/tacotron2-DDC",
+        alias="TTS_MODEL",
+    )
     elevenlabs_api_key: Optional[str] = Field(default=None, alias="ELEVENLABS_API_KEY")
     
     # LLM

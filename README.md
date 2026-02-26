@@ -24,8 +24,8 @@ The system consists of four tightly integrated layers:
 ## Technology Stack
 
 - **Audio I/O**: PyAudio for microphone input and speaker output
-- **STT**: Groq (default, Whisper models via API), Deepgram Nova-2
-- **TTS**: ElevenLabs, Azure Neural TTS, or Cartesia
+- **STT**: Faster-Whisper (default, offline), Groq, Deepgram
+- **TTS**: Coqui TTS (default, offline), ElevenLabs, Azure, Cartesia
 - **LLM**: Groq (default, e.g. Llama 3.3 70B), Claude 3.5 Sonnet, or OpenAI GPT-4o
 - **Integrations**: Gmail (CRM + ticketing), Google Calendar (appointments) - runs locally, no AWS/Zendesk/Salesforce/HubSpot
 - **Monitoring**: Grafana or Datadog
@@ -56,9 +56,9 @@ The system consists of four tightly integrated layers:
    - On macOS: `brew install portaudio && pip install pyaudio`
 
 2. Configure environment variables (see `.env.example`):
-   - Set `GROQ_API_KEY` for STT and LLM
-   - Set `ELEVENLABS_API_KEY` for TTS (or use another TTS provider)
-   - For Gmail/Calendar: Run `python scripts/generate_google_token.py` once (requires `credentials.json` from Google Cloud Console), then set `GOOGLE_CREDENTIALS_PATH=token.json`
+   - **Offline mode (default)**: STT=Faster-Whisper, TTS=Coqui — no API keys needed
+   - **LLM**: Set `GROQ_API_KEY` for Groq (or use another LLM provider)
+   - **Gmail/Calendar**: Run `python scripts/generate_google_token.py` once, then set `GOOGLE_CREDENTIALS_PATH=token.json`
 
 3. Run local conversation:
    ```bash
@@ -71,10 +71,10 @@ The system consists of four tightly integrated layers:
 
 The system will:
 - Capture audio from your microphone
-- Transcribe using Groq STT
+- Transcribe using Faster-Whisper (offline) or Groq/Deepgram
 - Process through conversation engine
 - Generate responses using Groq LLM
-- Speak responses using TTS
+- Speak responses using Coqui TTS (offline) or ElevenLabs/Azure
 
 **Say "quit", "exit", or "goodbye" to end the conversation.**
 

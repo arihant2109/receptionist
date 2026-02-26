@@ -12,6 +12,13 @@ logger = logging.getLogger(__name__)
 
 # Lazy imports to avoid errors when providers aren't installed
 try:
+    from src.layer2_speech.providers.coqui_tts import CoquiTTS
+    COQUI_AVAILABLE = True
+except ImportError as e:
+    COQUI_AVAILABLE = False
+    logger.warning(f"Coqui TTS not available: {e}")
+
+try:
     from src.layer2_speech.providers.elevenlabs_tts import ElevenLabsTTS
     ELEVENLABS_AVAILABLE = True
 except ImportError as e:
@@ -35,6 +42,7 @@ except ImportError as e:
 
 class TTSProvider(str, Enum):
     """Supported TTS providers"""
+    COQUI = "coqui"  # Offline, no API keys (default)
     ELEVENLABS = "elevenlabs"
     AZURE = "azure"
     CARTESIA = "cartesia"
@@ -50,7 +58,13 @@ class TTSManager:
     
     def _initialize_provider(self):
         """Initialize the appropriate TTS provider"""
-        if self.provider_name == TTSProvider.ELEVENLABS:
+        if self.provider_name == TTSProvider.COQUI:
+            if not COQUI_AVAILABLE:
+                raise ImportError(
+                    "Coqui TTS not available. Install with: pip install TTS"
+                )
+            return CoquiTTS(model_name=settings.tts_model)
+        elif self.provider_name == TTSProvider.ELEVENLABS:
             if not ELEVENLABS_AVAILABLE:
                 raise ImportError(
                     "ElevenLabs TTS not available. Install with: pip install elevenlabs"
@@ -67,7 +81,10 @@ class TTSManager:
                 raise ImportError("Cartesia TTS not available")
             return CartesiaTTS()
         else:
-            raise ValueError(f"Unsupported TTS provider: {self.provider_name}")
+            raise ValueError(
+                f"Unsupported TTS provider: {self.provider_name}. "
+                "Use: coqui (offline), elevenlabs, azure, or cartesia"
+            )
     
     async def synthesize_stream(
         self,

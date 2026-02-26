@@ -8,12 +8,14 @@ python-dotenv==1.0.0
 # Audio I/O (for local microphone/speaker)
 pyaudio==0.2.14
 
-# Speech Processing
-deepgram-sdk==3.2.7
-elevenlabs>=1.0.0  # Updated API version
-# Optional TTS providers (only install if needed):
-# azure-cognitiveservices-speech  # For Azure TTS
-# Note: Groq STT uses the groq package (already listed in LLM & AI section)
+# Speech Processing (offline, no API keys)
+torch>=2.0.0
+torchaudio>=2.0.0
+faster-whisper>=1.0.0  # STT: Whisper via CTranslate2
+coqui-tts>=0.22.0  # TTS: Coqui TTS (pip install coqui-tts)
+# Optional cloud providers (only if using groq/deepgram/elevenlabs):
+# deepgram-sdk  # For Deepgram STT
+# elevenlabs     # For ElevenLabs TTS
 
 # LLM & AI
 groq==0.4.2

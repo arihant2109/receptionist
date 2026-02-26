@@ -7,14 +7,13 @@ from typing import AsyncIterator, Optional
 from enum import Enum
 
 from src.config import settings
-from src.layer2_speech.providers.deepgram_stt import DeepgramSTT
-from src.layer2_speech.providers.groq_stt import GroqSTT
 
 logger = logging.getLogger(__name__)
 
 
 class STTProvider(str, Enum):
     """Supported STT providers"""
+    FASTER_WHISPER = "faster_whisper"  # Offline, no API keys (default)
     DEEPGRAM = "deepgram"
     GROQ = "groq"
 
@@ -28,12 +27,20 @@ class STTManager:
     
     def _initialize_provider(self):
         """Initialize the appropriate STT provider"""
-        if self.provider_name == STTProvider.DEEPGRAM:
+        if self.provider_name == STTProvider.FASTER_WHISPER:
+            from src.layer2_speech.providers.faster_whisper_stt import FasterWhisperSTT
+            return FasterWhisperSTT(model_size=settings.stt_model)
+        elif self.provider_name == STTProvider.DEEPGRAM:
+            from src.layer2_speech.providers.deepgram_stt import DeepgramSTT
             return DeepgramSTT()
         elif self.provider_name == STTProvider.GROQ:
+            from src.layer2_speech.providers.groq_stt import GroqSTT
             return GroqSTT()
         else:
-            raise ValueError(f"Unsupported STT provider: {self.provider_name}. Use: deepgram or groq")
+            raise ValueError(
+                f"Unsupported STT provider: {self.provider_name}. "
+                "Use: faster_whisper (offline), deepgram, or groq"
+            )
     
     async def transcribe_stream(
         self,
